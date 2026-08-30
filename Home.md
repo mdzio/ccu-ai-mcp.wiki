@@ -1,5 +1,7 @@
 # CCU-AI-MCP Handbuch
 
+Dieses Handbuch beschreibt die Installation, Konfiguration und Verwendung von _CCU-AI-MCP_, einem MCP-Server für die Smart-Home Zentrale [OpenCCU](https://openccu.de). Das Projekt ist auf [GitHub](https://github.com/mdzio/ccu-ai-mcp#ccu-ai-mcp) zu finden.
+
 ## Inhaltsverzeichnis
 
 * [Einleitung](Einleitung)
