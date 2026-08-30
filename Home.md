@@ -11,3 +11,4 @@
 * [Konfiguration](Konfiguration)
 * [Start](Start)
 * [Erstellung von Werkzeugen](Erstellung-von-Werkzeugen)
+* [Einbindung in KI-Agenten](Einbindung-in-KI-Agenten)
