@@ -26,6 +26,10 @@ Die Konfigurationsdatei befindet sich unter `/usr/local/addons/ccu-ai-mcp/config
 
 In der Firewall der CCU muss der Port `2080` (HTTPS) freigegeben werden, damit KI-Agenten von anderen Rechnern auf den _CCU-AI-MCP_ zugreifen können. Die Firewall-Einstellungen befinden sich in der Web-UI der CCU unter _Einstellungen_ → _Systemsteuerung_ → _Sicherheit_.
 
+### Zertifikat
+
+Bei der Installation als Add-On auf der CCU verwendet der _CCU-AI-MCP_ das Zertifikat der CCU. Dies wird in der Regel von der CCU automatisch erstellt und selbst signiert. Über _Einstellungen_ → _Systemsteuerung_ → _Netzwerkeinstellungen_ besteht die Möglichkeit ein anderes Zertifikat, z.B. von einer Zertifizierungsstelle, zu installieren. Bei Zertifikatsproblemen besteht die Möglichkeit zu Testzwecken das unverschlüsselte Protokoll _HTTP_ in den Einstellungen des _CCU-AI-MCP_ auszuwählen.
+
 ### API-Schlüssel
 
 Der API-Schlüssel, der *beim Agenten* in der MCP-Konfiguration hinterlegt werden muss, ist in der Konfigurationsdatei `/usr/local/addons/ccu-ai-mcp/config.toml` in der Option `apiKey` zu finden. Bei der Erstinstallation wird dieser automatisch generiert.
@@ -42,6 +46,8 @@ Dateiorte des _CCU-AI-MCP_ auf der CCU/OpenCCU nach der Installation des Add-Ons
 * Werkzeugkonfiguration: `/usr/local/addons/ccu-ai-mcp/tools.toml`
 * Log-Datei: `/var/log/ccu-ai-mcp.log`
 * Start-/Stop-Skript: `/etc/config/rc.d/ccu-ai-mcp`
+
+_Für den Zugriff auf diese Dateien wird auf den Abschnitt [CCU-Dateitransfer und Konsolenzugriff](CCU-Dateitransfer-und-Konsolenzugriff) verwiesen._
 
 ### Start-/Stop-Skript
 
@@ -61,6 +67,8 @@ Neustart des _CCU-AI-MCP_:
 ```
 /usr/local/etc/config/rc.d/ccu-ai-mcp restart
 ```
+
+_Für den Zugriff auf die Konsole der CCU wird auf den Abschnitt [CCU-Dateitransfer und Konsolenzugriff](CCU-Dateitransfer-und-Konsolenzugriff) verwiesen._
 
 ### Log-Meldungen
 
