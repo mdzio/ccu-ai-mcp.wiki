@@ -16,11 +16,12 @@ Als Download für die Add-On-Installation ist die jeweilige `ccu-addon`-Distribu
 
 Das Add-On wird mit einer vorgefertigten Konfigurationsdatei ausgeliefert. Folgende Einstellungen sind bereits gesetzt:
 * Die CCU-Adresse steht auf `localhost`.
-* Als Transport wird `https` auf Port `2080` verwendet.
+* Der CCU-Proxy wird umgangen und der interne Port direkt verwendet (`useInternalPort = true`).
+* Als MCP-Transport wird `https` auf Port `2080` verwendet.
 * Als TLS-Zertifikat wird das Zertifikat der CCU (`/etc/config/server.pem`) verwendet.
-* Bei der Installation wird automatisch ein zufälliger API-Key generiert.
+* Bei der ersten Installation wird automatisch ein zufälliger API-Key generiert.
 
-Die Konfigurationsdatei befindet sich unter `/usr/local/addons/ccu-ai-mcp/config.toml` und kann über den [Konsolenzugriff](CCU-Dateitransfer-und-Konsolenzugriff) auf der OpenCCU editiert werden. Damit die Änderungen übernommen werden muss der _CCU-AI-MCP_ neu gestartet werden.
+Die Konfigurationsdatei befindet sich unter `/usr/local/addons/ccu-ai-mcp/config.toml` und kann über den [Konsolenzugriff](CCU-Dateitransfer-und-Konsolenzugriff) auf der OpenCCU editiert werden. Damit die Änderungen übernommen werden muss der _CCU-AI-MCP_ neu gestartet werden. Bei einem Update des Add-Ons wird eine bestehende Konfigurationsdatei erhalten und nicht überschrieben.
 
 ### Firewall der CCU
 
