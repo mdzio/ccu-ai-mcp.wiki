@@ -25,14 +25,13 @@ optional | boolean | Gibt an, ob der Parameter optional ist (`true`) oder Pflich
 
 ## Shell-Skripte
 
-Mit der Art `shell-script` können Werkzeuge erstellt werden, die auf das unterlagerte Betriebssystem (BusyBox) der CCU zugreifen, z. B. um Log-Dateien für eine Fehleranalyse auszulesen. Als Vorlage kann das Werkzeug `read_ccu_log` genommen werden.
+Mit der Art `shell-script` können Werkzeuge erstellt werden, die auf das unterlagerte Betriebssystem (BusyBox) der CCU zugreifen, z. B. um Log-Dateien für eine Fehleranalyse auszulesen. Als Vorlage kann das Werkzeug `read_log_file` genommen werden.
 
 Für Shell-Skripte gelten folgende Regeln:
 
 * Shell-Skripte können nur ausgeführt werden, wenn der _CCU-AI-MCP_ als Add-on **auf der CCU** installiert ist (Konfigurationsoption `address` ist `localhost`). Andernfalls werden Werkzeuge der Art `shell-script` beim Start mit einer Warnung im Protokoll übersprungen.
 * Das Skript wird mit `sh -c` im Arbeitsverzeichnis `/tmp` ausgeführt.
 * Die Standard- und Fehlerausgabe (stdout, stderr) werden in der Reihenfolge ihrer Entstehung an das LLM zurückgegeben. Endet das Skript mit einem Exit-Code ungleich 0, wird der Ausgabe eine Fehlerbeschreibung mit dem Präfix `ERROR:` vorangestellt und das Ergebnis als Fehler gekennzeichnet.
-* Die Ausführungszeit ist auf 60 Sekunden begrenzt, danach wird das Skript abgebrochen. Die Ausgabe ist auf 1 MiB begrenzt, darüber hinausgehende Ausgaben werden verworfen und im Ergebnis vermerkt.
 * Parameter müssen mit der Vorlagenfunktion `shq` eingesetzt werden, z. B. `tail -n {{ .lines | shq }} /var/log/messages`. Die Funktion setzt den Wert in einfache Anführungszeichen und maskiert enthaltene Anführungszeichen, sodass das LLM keine zusätzlichen Shell-Befehle einschleusen kann. Ein nicht gesetzter optionaler Parameter ergibt ein leeres Wort (`''`), Listen ergeben mehrere Wörter. **Parameter dürfen niemals ohne `shq` in ein Shell-Skript eingesetzt werden.**
 
 Beispiel:
