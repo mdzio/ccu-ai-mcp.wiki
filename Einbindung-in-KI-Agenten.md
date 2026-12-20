@@ -50,7 +50,9 @@ headers = { "Authorization" = "Bearer <API SCHLÜSSEL>" }
 
 ## Strata
 
-[Strata](https://github.com/Niko1221/Strata) ist eine Ausführungsumgebung für lokale LLMs, die zusätzlich einen KI-Agenten mitbringt. Strata bietet den Vorteil bestimmte Modelle, die Größer als das VRAM der Grafikkarte sind, auszuführen. MCP-Server, die das Modell im Chat aufrufen kann, werden in der pro Modell angelegten Konfigurationsdatei `strata-<modell>.json` konfiguriert. Diese liegt unter Windows in `C:\Users\<BENUTZER>\AppData\Local\Strata\install\` und unter Linux in `~/.local/share/strata/install/`. Die folgenden Vorlagen sind hinter der 1. Zeile in die Konfigurationsdatei einzufügen.
+[Strata](https://github.com/Niko1221/Strata) ist eine Ausführungsumgebung für lokale LLMs, die zusätzlich einen KI-Agenten mitbringt. Strata bietet den Vorteil bestimmte Modelle, die Größer als das VRAM der Grafikkarte sind, auszuführen.
+
+Über die Desktop-Applikation können zwar MCP-Server konfiguriert werden (_... Mehr_ → _Einstellungen_ → _Tools_ → _Ihre eigenen Werkzeuge_), allerdings kann hier nicht der API-Schlüssel mitgegeben werden. MCP-Server können auch in der pro Modell angelegten Konfigurationsdatei `strata-<modell>.json` konfiguriert werden. Diese liegt unter Windows in `C:\Users\<BENUTZER>\AppData\Local\Strata\install\` und unter Linux in `~/.local/share/strata/install/`. Die folgenden Vorlagen sind hinter der 1. Zeile in die Konfigurationsdatei einzufügen. Dadurch bleibt das JSON-Format der Datei erhalten.
 
 Vorlage für eine Netzwerkanbindung über HTTP:
 ```json
